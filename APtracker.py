@@ -1,4 +1,5 @@
 
+List_of_submitted_applications = []
 def main_menu():
     return input("\n"
     "##########################\n"
@@ -29,12 +30,38 @@ def main_menu():
     "Choose an option (1, 2, 3, 4, 5, 6, 7): ")
         
 def add_application():
+    submitted_applications = {"Company" : None,
+                          "Position" : None,
+                          "Date" : None,
+                          "Status" : None}
+    
     print("=== Complete this form ===\n"
           "##########################")
-    input("Enter")
+    Company_name = input("Company: ")
+    Position = input("Position: ")
+    Appilcation_date = input("Date: ")
+    Appilcation_status = input("Status: ")
+
+    submitted_applications.update(Company = Company_name)
+    submitted_applications.update(Position = Position)
+    submitted_applications.update(Date = Appilcation_date)
+    submitted_applications.update(Status = Appilcation_status)
+
+    # Adds each appilcation to a list
+    List_of_submitted_applications.append(submitted_applications)
+    
 def view_applications():
     print("=== View all applications ===\n"
-          "#############################")
+          "#############################\n")
+    for item in List_of_submitted_applications:
+        print(f"Company: {item['Company']}\n"
+              f"Position: {item['Position']}\n"
+              f"Date: {item['Date']}\n"
+              f"Status: {item['Status']}\n")
+        
+    input("\nPress Enter >>")
+
+
 def update_application_status():
     print("=== Update application status ===\n"
           "#################################")
@@ -56,8 +83,6 @@ def main():
     
     while True:
         user_input = main_menu()
-
-        print("DEBUG:", repr(user_input))
 
         if user_input == "1":
             add_application()
@@ -85,6 +110,11 @@ def main():
                 "invalid option. Please choose 1, 2, 3, 4, 5, 6 or 7.\n"
                 "____________________________________________________")
             input("\nPress Enter to return to main menu: ")
+
+
+# for key, value in submitted_appilcations.items():
+#     print(f"{key}: {value}")
+# input("\nPress Enter >>")
 
 
     
