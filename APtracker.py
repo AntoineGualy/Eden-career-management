@@ -62,9 +62,40 @@ def view_applications():
     input("\nPress Enter >>")
 
 
-def update_application_status():
+def update_application():
     print("=== Update application status ===\n"
           "#################################")
+    for i, item in enumerate(submitted_application_list):
+        print(f"{i}: {item['Company']}")
+        
+
+    list_index = int(input("Which company application would you like to change: "))
+    category = input("(1 = Company), (2 = Position), (3 = Date), (4 = Status): ")
+
+    booloon = True
+    while  booloon:
+        if category == "1":
+            category = "Company"
+            booloon = False
+        elif category == "2":
+            category = "Position"
+            booloon = False
+        elif category == "3":
+            category = "Date"
+            booloon = False
+        elif category == "4":
+            category = "Status"
+            booloon = False
+        else:
+            input("INVALID INPUT!!")
+            
+
+    update = input(" Update to: ")
+
+    submitted_application_list[list_index][category] = update
+    input("\nPress Enter >>")
+
+    
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
@@ -91,7 +122,7 @@ def main():
             view_applications()
 
         elif user_input == "3":
-            update_application_status()
+            update_application()
 
         elif user_input == "4":
             search_applications()
