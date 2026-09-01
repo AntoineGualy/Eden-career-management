@@ -72,22 +72,25 @@ def update_application():
     list_index = int(input("Which company application would you like to change: "))
     category = input("(1 = Company), (2 = Position), (3 = Date), (4 = Status): ")
 
-    booloon = True
+    valid_category = True
     while  booloon:
-        if category == "1":
-            category = "Company"
+        if valid_category == "1":
+            valid_category = "Company"
             booloon = False
-        elif category == "2":
-            category = "Position"
+
+        elif valid_category == "2":
+            valid_category = "Position"
             booloon = False
-        elif category == "3":
-            category = "Date"
+
+        elif valid_category == "3":
+            valid_category = "Date"
             booloon = False
-        elif category == "4":
-            category = "Status"
+
+        elif valid_category == "4":
+            valid_category = "Status"
             booloon = False
         else:
-            input("INVALID INPUT!!")
+            valid_category = input("INVALID INPUT! Choose 1, 2, 3, or 4: ")
             
 
     update = input(" Update to: ")
