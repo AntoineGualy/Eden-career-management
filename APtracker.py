@@ -1,5 +1,5 @@
 
-List_of_submitted_applications = []
+submitted_application_list = []
 def main_menu():
     return input("\n"
     "##########################\n"
@@ -37,23 +37,23 @@ def add_application():
     
     print("=== Complete this form ===\n"
           "##########################")
-    Company_name = input("Company: ")
-    Position = input("Position: ")
-    Appilcation_date = input("Date: ")
-    Appilcation_status = input("Status: ")
+    company_name = input("Company: ")
+    position = input("Position: ")
+    application_date = input("Date: ")
+    application_status = input("Status: ")
 
-    submitted_applications.update(Company = Company_name)
-    submitted_applications.update(Position = Position)
-    submitted_applications.update(Date = Appilcation_date)
-    submitted_applications.update(Status = Appilcation_status)
+    submitted_applications.update(Company = company_name)
+    submitted_applications.update(Position = position)
+    submitted_applications.update(Date = application_date)
+    submitted_applications.update(Status = application_status)
 
     # Adds each appilcation to a list
-    List_of_submitted_applications.append(submitted_applications)
+    submitted_application_list.append(submitted_applications)
     
 def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
-    for item in List_of_submitted_applications:
+    for item in submitted_application_list:
         print(f"Company: {item['Company']}\n"
               f"Position: {item['Position']}\n"
               f"Date: {item['Date']}\n"
