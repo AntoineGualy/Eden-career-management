@@ -54,10 +54,10 @@ def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
     for item in submitted_application_list:
-        print(f"Company: {item['Company']}\n"
-              f"Position: {item['Position']}\n"
-              f"Date: {item['Date']}\n"
-              f"Status: {item['Status']}\n")
+          print(f"Company: {item['Company']}\n"
+                f"Position: {item['Position']}\n"
+                f"Date: {item['Date']}\n"
+                f"Status: {item['Status']}\n")
         
     input("\nPress Enter >>")
 
@@ -102,12 +102,28 @@ def update_application():
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
+    for i, item in enumerate(submitted_application_list):
+        print(f"{i}: {item['Company']}\n")
+
+    selected_app = int(input("Which Application would you like to see (1, 2, 3, 4 ...): \n"))
+
+    item = submitted_application_list[selected_app]
+    print(f"Company: {item['Company']}\n"
+          f"Position: {item['Position']}\n"
+          f"Date: {item['Date']}\n"
+          f"Status: {item['Status']}\n")
+    
+    input("Press ENter >>")
+
 def delete_application():
     print("=== Delete an application ===\n"
           "#############################")
+    
 def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
+    
+
 
 
 
