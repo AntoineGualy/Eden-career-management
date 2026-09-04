@@ -116,7 +116,25 @@ def search_applications():
 def delete_application():
     print("=== Delete an application ===\n"
           "#############################\n")
-    input("Which Applicatin would you like to delete")
+    
+    enumerated_app()
+
+    list_index = int(input("Which application would you like to delete: "))
+
+    item = submitted_application_list[list_index]
+    print(f"Company: {item['Company']}\n"
+          f"Position: {item['Position']}\n"
+          f"Date: {item['Date']}\n"
+          f"Status: {item['Status']}\n")
+
+
+    if comfirmation():
+        submitted_application_list.pop(list_index)
+        print("Application Deleted")
+    else:
+        print("Deletion cancelled")
+    
+    input("\nPress enter >>")
     
     
 def view_statistics():
@@ -127,6 +145,13 @@ def view_statistics():
 def enumerated_app():
     for i, item in enumerate(submitted_application_list):
         print(f"{i}: {item['Company']}\n")
+    
+def comfirmation():
+    user_input = input("Are you sure you want to continue (yes/no): ").lower()
+    if user_input == "yes":
+        return True
+    else:
+        return False
 
 
 
