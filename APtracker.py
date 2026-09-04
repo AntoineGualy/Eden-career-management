@@ -65,8 +65,7 @@ def view_applications():
 def update_application():
     print("=== Update application status ===\n"
           "#################################")
-    for i, item in enumerate(submitted_application_list):
-        print(f"{i}: {item['Company']}")
+    enumerated_app()
         
 
     list_index = int(input("Which company application would you like to change: "))
@@ -102,8 +101,7 @@ def update_application():
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
-    for i, item in enumerate(submitted_application_list):
-        print(f"{i}: {item['Company']}\n")
+    enumerated_app()
 
     selected_app = int(input("Which Application would you like to see (1, 2, 3, 4 ...): \n"))
 
@@ -113,17 +111,22 @@ def search_applications():
           f"Date: {item['Date']}\n"
           f"Status: {item['Status']}\n")
     
-    input("Press ENter >>")
+    input("Press enter >>")
 
 def delete_application():
     print("=== Delete an application ===\n"
-          "#############################")
+          "#############################\n")
+    input("Which Applicatin would you like to delete")
+    
     
 def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
     
 
+def enumerated_app():
+    for i, item in enumerate(submitted_application_list):
+        print(f"{i}: {item['Company']}\n")
 
 
 
