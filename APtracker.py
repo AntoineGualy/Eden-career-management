@@ -1,5 +1,7 @@
 
 submitted_application_list = []
+
+# MAIN MENU FUNCTION
 def main_menu():
     return input("\n"
     "##########################\n"
@@ -28,7 +30,12 @@ def main_menu():
     "_______\n"
     "\n"
     "Choose an option (1, 2, 3, 4, 5, 6, 7): ")
-        
+
+
+
+
+
+# HOW TO ADD AN APPLICATION
 def add_application():
     submitted_applications = {"Company" : None,
                           "Position" : None,
@@ -49,7 +56,12 @@ def add_application():
 
     # Adds each appilcation to a list
     submitted_application_list.append(submitted_applications)
-    
+
+
+
+
+
+# HOW TO VIEW APPLICATIONS
 def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
@@ -62,6 +74,10 @@ def view_applications():
     input("\nPress Enter >>")
 
 
+
+
+
+#HOW TO UPDATE APPLICATIONS
 def update_application():
     print("=== Update application status ===\n"
           "#################################")
@@ -97,7 +113,11 @@ def update_application():
     submitted_application_list[list_index][category] = update
     input("\nPress Enter >>")
 
-    
+
+
+
+
+#SEARCH FOR SPEICIFIC APPILCATIONS
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
@@ -113,6 +133,11 @@ def search_applications():
     
     input("Press enter >>")
 
+
+
+
+
+#DELETE APPLICATIONS
 def delete_application():
     print("=== Delete an application ===\n"
           "#############################\n")
@@ -136,16 +161,24 @@ def delete_application():
     
     input("\nPress enter >>")
     
-    
+
+
+# VIEW STATISTICS 
 def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
     
 
+
+#  ENUMERATES FUNCTION
 def enumerated_app():
     for i, item in enumerate(submitted_application_list):
         print(f"{i}: {item['Company']}\n")
-    
+
+
+
+
+# COMFIRMATION THAT COMFIRMS USER WANT TO GO FORWARD
 def comfirmation():
     user_input = input("Are you sure you want to continue (yes/no): ").lower()
     if user_input == "yes":
