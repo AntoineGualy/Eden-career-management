@@ -168,6 +168,45 @@ def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
     
+    # BECASUE YOU CAN NOT DIVIDE BY 0 
+    if len(submitted_application_list) == 0:
+        interview_rate =  0
+    else:
+        interview_rate = (interview/len(submitted_application_list))* 100
+        
+    
+    interview = 0
+    rejection = 0
+    offer = 0
+    withdraw = 0
+
+    # GOES TROUGH EACH APPLICATION STATUS
+    for ap in  submitted_application_list:
+        status = ap["Status"].lower()
+
+        if status == "interview":
+            interview += 1
+
+        elif status == "rejected":
+            rejection += 1
+
+        elif status == "offer":
+            offer += 1
+
+        elif status == "withdrew":
+            withdraw += 1
+            
+
+
+    print(f"Total Applications:{len(submitted_application_list)} \n"
+          f"\n"
+          f"Interview: {interview}\n"
+          f"Rejected: {rejection}\n"
+          f"Offer: {offer}\n"
+          f"Withdrawn: {withdraw}\n"
+          f"Interview rate: {interview_rate}%")
+    input("\nPress enter >>")
+    
 
 
 #  ENUMERATES FUNCTION
