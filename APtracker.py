@@ -167,7 +167,6 @@ def delete_application():
 def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
-    
     # BECASUE YOU CAN NOT DIVIDE BY 0 
     if len(submitted_application_list) == 0:
         interview_rate =  0
