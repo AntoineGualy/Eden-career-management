@@ -1,5 +1,5 @@
 from helper_functions import enumerated_app, comfirmation
-from database import insert_application
+from database import insert_application, get_all_applications, search_for_applications
 
 
 
@@ -76,11 +76,7 @@ def add_application():
 def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
-    for item in submitted_application_list:
-          print(f"Company: {item['Company']}\n"
-                f"Position: {item['Position']}\n"
-                f"Date: {item['Date']}\n"
-                f"Status: {item['Status']}\n")
+    get_all_applications()
         
     input("\nPress Enter >>")
 
@@ -133,15 +129,22 @@ def update_application():
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
-    enumerated_app(submitted_application_list)
+    
+    company = input("Companys name: ")
 
-    selected_app = int(input("Which Application would you like to see (1, 2, 3, 4 ...): \n"))
+    results = search_for_applications(company)
 
-    item = submitted_application_list[selected_app]
-    print(f"Company: {item['Company']}\n"
-          f"Position: {item['Position']}\n"
-          f"Date: {item['Date']}\n"
-          f"Status: {item['Status']}\n")
+    if len(results) == 0:
+        print("No applications found.")
+
+
+    else:
+        for app in results:
+            print(f"Company: {app[0]}\n"
+                  f"Position: {app[1]}\n"
+                  f"Date: {app[2]}\n"
+                  f"Status: {app[3]}\n")
+        print("#############################")
     
     input("Press enter >>")
 
