@@ -49,6 +49,17 @@ def get_all_applications():
         print("#############################")
 
 
+def search_for_applications(company):
+    c.execute(
+        "SELECT * FROM applications WHERE company = ?",
+        (company,)
+    )
+
+    return c.fetchall()
+
+    
+
+
         
 
 # c.execute("SELECT * FROM applications")
