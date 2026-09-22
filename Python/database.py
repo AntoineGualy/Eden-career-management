@@ -14,6 +14,9 @@ c = conn.cursor()
 #           )""")
 
 
+
+
+# ALLOWS USERS TO INSERT A APPLICATION INTO THE DATA BASE
 def insert_application(com, pos, dat, sta):
     with conn:
         c.execute(
@@ -30,11 +33,27 @@ def insert_application(com, pos, dat, sta):
                   
               }
         )
+
+
+
+def get_all_applications():
+    c.execute("SELECT * FROM applications;")
+
+    applications = c.fetchall()
+
+    for app in applications:
+        print(f"Company: {app[0]}\n"
+              f"Position: {app[1]}\n"
+              f"Date: {app[2]}\n"
+              f"Status: {app[3]}\n")
+        print("#############################")
+
+
         
 
-c.execute("SELECT * FROM applications")
+# c.execute("SELECT * FROM applications")
 
-print(c.fetchall())
+# print(c.fetchall())
 
 
 

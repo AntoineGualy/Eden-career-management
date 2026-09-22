@@ -1,5 +1,5 @@
 from helper_functions import enumerated_app, comfirmation
-from database import insert_application
+from database import insert_application, get_all_applications
 
 
 
@@ -76,11 +76,7 @@ def add_application():
 def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
-    for item in submitted_application_list:
-          print(f"Company: {item['Company']}\n"
-                f"Position: {item['Position']}\n"
-                f"Date: {item['Date']}\n"
-                f"Status: {item['Status']}\n")
+    get_all_applications()
         
     input("\nPress Enter >>")
 
