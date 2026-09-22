@@ -1,25 +1,42 @@
 import sqlite3
 
-conn = sqlite3.connect(':memory:')
+conn = sqlite3.connect('application.db')
 
 c = conn.cursor()
 
-c.execute("""CREATE TABLE applications (
+# c.execute("""CREATE TABLE applications (
              
-            company text,
-            position text,
-            date text,
-            status text
+#             company text,
+#             position text,
+#             date text,
+#             status text
               
-          )""")
+#           )""")
 
 
-def insert_application(app):
+def insert_application(com, pos, dat, sta):
     with conn:
-        c.execute("INSERT INTO application VALUES (:company," \
-                                                 " :position," \
-                                                 " :date," \
-                                                 " :status)", {'company': app.company,
-                                                                'position': app.position,
-                                                                'date': app.date, 
-                                                                'status': app.status})
+        c.execute(
+            """
+            INSERT INTO applications (company, position, date, status)
+            VALUES (:company, :position, :date, :status)
+            
+            """,
+             {
+                 'company': com,
+                  'position': pos,
+                  'date': dat, 
+                  'status': sta
+                  
+              }
+        )
+        
+
+c.execute("SELECT * FROM applications")
+
+print(c.fetchall())
+
+
+
+
+

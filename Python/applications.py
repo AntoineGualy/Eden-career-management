@@ -1,6 +1,5 @@
 from helper_functions import enumerated_app, comfirmation
-
-
+from database import insert_application
 
 
 
@@ -43,10 +42,10 @@ def main_menu():
 
 # HOW TO ADD AN APPLICATION
 def add_application():
-    submitted_applications = {"Company" : None,
-                          "Position" : None,
-                          "Date" : None,
-                          "Status" : None}
+    #submitted_applications = {"Company" : None,
+    #                      "Position" : None,
+    #                      "Date" : None,
+    #                      "Status" : None}
     
     print("=== Complete this form ===\n"
           "##########################")
@@ -55,13 +54,19 @@ def add_application():
     application_date = input("Date: ")
     application_status = input("Status: ")
 
-    submitted_applications.update(Company = company_name)
-    submitted_applications.update(Position = position)
-    submitted_applications.update(Date = application_date)
-    submitted_applications.update(Status = application_status)
+
+    insert_application(company_name, position, application_date, application_status)
+
+    
+
+
+    #submitted_applications.update(Company = company_name)
+    #submitted_applications.update(Position = position)
+    #submitted_applications.update(Date = application_date)
+    #submitted_applications.update(Status = application_status)
 
     # Adds each appilcation to a list
-    submitted_application_list.append(submitted_applications)
+    #submitted_application_list.append(submitted_applications)
 
 
 
