@@ -1,5 +1,11 @@
-from helper_functions import enumerated_app, comfirmation
-from database import insert_application, get_all_applications, search_for_applications
+from helper_functions import (enumerated_app, 
+                              comfirmation)
+
+
+from database import (insert_application, 
+                     get_all_applications, 
+                     search_for_applications, 
+                     remove_application)
 
 
 
@@ -130,7 +136,7 @@ def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
     
-    company = input("Companys name: ")
+    company = input("Companys name: \n")
 
     results = search_for_applications(company)
 
@@ -157,19 +163,13 @@ def delete_application():
     print("=== Delete an application ===\n"
           "#############################\n")
     
-    enumerated_app(submitted_application_list)
 
-    list_index = int(input("Which application would you like to delete: "))
-
-    item = submitted_application_list[list_index]
-    print(f"Company: {item['Company']}\n"
-          f"Position: {item['Position']}\n"
-          f"Date: {item['Date']}\n"
-          f"Status: {item['Status']}\n")
+    company = input("Companys name: ")
+    position = input("Position: ")
 
 
     if comfirmation():
-        submitted_application_list.pop(list_index)
+        remove_application(company, position)
         print("Application Deleted")
     else:
         print("Deletion cancelled")

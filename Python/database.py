@@ -57,6 +57,19 @@ def search_for_applications(company):
 
     return c.fetchall()
 
+
+def remove_application(com, pos):
+    with conn:
+        c.execute(
+            "DELETE from applications where company = :company AND position = :position",
+
+            {
+                'company': com,
+                'position': pos
+            }
+
+        )
+
     
 
 
