@@ -2,6 +2,8 @@ import sqlite3
 
 conn = sqlite3.connect('application.db')
 
+DB_NAME = "application.db"
+
 c = conn.cursor()
 
 # c.execute("""CREATE TABLE IF NOT EXISTS applications (
@@ -13,6 +15,20 @@ c = conn.cursor()
 #             status TEXT NOT NULL
               
 #           )""")
+
+
+
+def get_companies():
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+
+        cursor.excute("""
+            SELECT DISTINCT company
+            FROM applications
+            ORDER BY company
+        """)
+
+        return [row[0] for row in cursor.fetchall()]
 
 
 
