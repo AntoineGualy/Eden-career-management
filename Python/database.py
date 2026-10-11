@@ -17,7 +17,7 @@ c = conn.cursor()
 #           )""")
 
 
-
+# SHOWS COMPANYS 
 def get_companies():
     with sqlite3.connect(DB_NAME) as conn:
         cursor = conn.cursor()
@@ -29,6 +29,21 @@ def get_companies():
         """)
 
         return [row[0] for row in cursor.fetchall()]
+    
+
+
+
+# SELECT APPLICATIONS THROUGH COMPANY NAME 
+def get_applications_by_company(company):
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+           SELECT id, company, position, date, status
+           FROM applications
+           WHERE company = ?
+           ORDER BY position
+        """, (company,))
 
 
 
