@@ -1,109 +1,128 @@
-import sqlite3
 
-conn = sqlite3.connect('application.db')
+import sqlite3
+from contextlib import closing
 
 DB_NAME = "application.db"
 
-c = conn.cursor()
 
-# c.execute("""CREATE TABLE IF NOT EXISTS applications (
+# CREATE DATABASE TABLE
+def initialize_database():
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS applications (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    company TEXT NOT NULL,
+                    position TEXT NOT NULL,
+                    date TEXT NOT NULL,
+                    status TEXT NOT NULL
+                )
+            """)
 
-#.            id INTEGER KEY AUTOINCREMENT,
-#             company TEXT NOT NULL,
-#             position TEXT NOT NULL,
-#             date TEXT NOT NULL,
-#             status TEXT NOT NULL
-              
-#           )""")
 
-
-# SHOWS COMPANYS 
+# SHOW ALL DISTINCT COMPANIES
 def get_companies():
-    with sqlite3.connect(DB_NAME) as conn:
-        cursor = conn.cursor()
-
-        cursor.excute("""
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        cursor = conn.execute("""
             SELECT DISTINCT company
             FROM applications
             ORDER BY company
         """)
 
         return [row[0] for row in cursor.fetchall()]
-    
 
 
-
-# SELECT APPLICATIONS THROUGH COMPANY NAME 
+# GET APPLICATIONS FOR A SPECIFIC COMPANY
 def get_applications_by_company(company):
-    with sqlite3.connect(DB_NAME) as conn:
-        cursor = conn.cursor()
-
-        cursor.execute("""
-           SELECT id, company, position, date, status
-           FROM applications
-           WHERE company = ?
-           ORDER BY position
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        cursor = conn.execute("""
+            SELECT id, company, position, date, status
+            FROM applications
+            WHERE company = ?
+            ORDER BY position
         """, (company,))
 
+        return cursor.fetchall()
 
 
+# UPDATE AN APPLICATION USING ITS UNIQUE ID
+def update_application_db(application_id, field, new_value):
+    allowed_fields = {"company", "position", "date", "status"}
 
-# ALLOWS USERS TO INSERT A APPLICATION INTO THE DATA BASE
+    if field not in allowed_fields:
+        raise ValueError("Invalid field")
+
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            cursor = conn.execute(
+                f"UPDATE applications SET {field} = ? WHERE id = ?",
+                (new_value, application_id)
+            )
+
+            return cursor.rowcount > 0
+
+
+# INSERT A NEW APPLICATION
 def insert_application(com, pos, dat, sta):
-    with conn:
-        c.execute(
-            """
-            INSERT INTO applications (company, position, date, status)
-            VALUES (:company, :position, :date, :status)
-            
-            """,
-             {
-                 'company': com,
-                  'position': pos,
-                  'date': dat, 
-                  'status': sta
-                  
-              }
-        )
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            cursor = conn.execute("""
+                INSERT INTO applications (company, position, date, status)
+                VALUES (?, ?, ?, ?)
+            """, (com, pos, dat, sta))
+
+            return cursor.lastrowid
 
 
-
+# GET ALL APPLICATIONS
 def get_all_applications():
-    c.execute("SELECT * FROM applications;")
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        cursor = conn.execute("""
+            SELECT id, company, position, date, status
+            FROM applications
+            ORDER BY company, position
+        """)
 
-    applications = c.fetchall()
+        applications = cursor.fetchall()
 
     for app in applications:
-        print(f"Company: {app[0]}\n"
-              f"Position: {app[1]}\n"
-              f"Date: {app[2]}\n"
-              f"Status: {app[3]}\n")
+        print(f"Company: {app[1]}\n"
+              f"Position: {app[2]}\n"
+              f"Date: {app[3]}\n"
+              f"Status: {app[4]}\n")
         print("#############################")
 
+    return applications
 
+
+# SEARCH APPLICATIONS BY COMPANY
 def search_for_applications(company):
-    c.execute(
-        "SELECT * FROM applications WHERE company = ?",
-        (company,)
-    )
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        cursor = conn.execute("""
+            SELECT id, company, position, date, status
+            FROM applications
+            WHERE company = ?
+        """, (company,))
 
-    return c.fetchall()
+        return cursor.fetchall()
 
 
+# REMOVE APPLICATION BY COMPANY AND POSITION
 def remove_application(com, pos):
-    with conn:
-        c.execute(
-            "DELETE from applications where company = :company AND position = :position",
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            cursor = conn.execute("""
+                DELETE FROM applications
+                WHERE company = ? AND position = ?
+            """, (com, pos))
 
-            {
-                'company': com,
-                'position': pos
-            }
-
-        )
+            return cursor.rowcount
 
 
-
+# INITIALIZE DATABASE WHEN THIS MODULE IS RUN DIRECTLY
+if __name__ == "__main__":
+    initialize_database()
+    print("Database initialized successfully!")
 
     
 
