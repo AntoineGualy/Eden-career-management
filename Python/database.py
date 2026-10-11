@@ -4,12 +4,13 @@ conn = sqlite3.connect('application.db')
 
 c = conn.cursor()
 
-# c.execute("""CREATE TABLE applications (
-             
-#             company text,
-#             position text,
-#             date text,
-#             status text
+# c.execute("""CREATE TABLE IF NOT EXISTS applications (
+
+#.            id INTEGER KEY AUTOINCREMENT,
+#             company TEXT NOT NULL,
+#             position TEXT NOT NULL,
+#             date TEXT NOT NULL,
+#             status TEXT NOT NULL
               
 #           )""")
 
@@ -69,6 +70,9 @@ def remove_application(com, pos):
             }
 
         )
+
+
+
 
     
 
