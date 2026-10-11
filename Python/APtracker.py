@@ -5,7 +5,8 @@ from applications import (
     view_applications, 
     update_application, 
     search_applications, 
-    delete_application)
+    delete_application,
+    )
 
 
 from statistics import (view_statistics)

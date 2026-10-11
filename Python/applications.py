@@ -5,7 +5,11 @@ from helper_functions import (enumerated_app,
 from database import (insert_application, 
                      get_all_applications, 
                      search_for_applications, 
-                     remove_application)
+                     remove_application,
+                     get_companies,
+                     get_applications_by_company,
+                     update_application_db
+                     )
 
 
 
@@ -90,42 +94,119 @@ def view_applications():
 
 
 
-#HOW TO UPDATE APPLICATIONS
+
 def update_application():
     print("=== Update application status ===\n"
           "#################################")
-    enumerated_app(submitted_application_list)
-        
 
-    list_index = int(input("Which company application would you like to change: "))
-    category = input("(1 = Company), (2 = Position), (3 = Date), (4 = Status): ")
+    companies = get_companies()
 
-    valid_category = False
+    if not companies:
+        print("No applications found.")
+        return
 
-    while not valid_category:
-        if category == "1":
-            category = "Company"
-            valid_category = True
+    # DISPLAY COMPANIES
+    print("\nCompanies:")
+    for i, company in enumerate(companies, start=1):
+        print(f"{i}. {company}")
 
-        elif category == "2":
-            category = "Position"
-            valid_category = True
+    choice = input("\nSelect a company number (0 to cancel): ")
 
-        elif category == "3":
-            category = "Date"
-            valid_category = True
+    if not choice.isdigit():
+        print("Invalid input.")
+        return
 
-        elif category == "4":
-            category = "Status"
-            valid_category = True
-        else:
-            category = input("INVALID INPUT! Choose 1, 2, 3, or 4: ")
-            
+    choice = int(choice)
 
-    update = input(" Update to: ")
+    if choice == 0:
+        return
 
-    submitted_application_list[list_index][category] = update
-    input("\nPress Enter >>")
+    if choice < 1 or choice > len(companies):
+        print("Invalid company selection.")
+        return
+
+    company = companies[choice - 1]
+
+    # GET APPLICATIONS FOR THE COMPANY
+    applications = get_applications_by_company(company)
+
+    if not applications:
+        print("No applications found for this company.")
+        return
+
+    if len(applications) == 1:
+        selected = applications[0]
+        print(f"\nFound one application: {selected[2]}")
+
+    else:
+        print(f"\nApplications at {company}:")
+
+        for i, app in enumerate(applications, start=1):
+            print(f"{i}. {app[2]} - {app[4]}")
+
+        choice = input("\nSelect an application (0 to cancel): ")
+
+        if not choice.isdigit():
+            print("Invalid input.")
+            return
+
+        choice = int(choice)
+
+        if choice == 0:
+            return
+
+        if choice < 1 or choice > len(applications):
+            print("Invalid selection.")
+            return
+
+        selected = applications[choice - 1]
+
+    # GET APPLICATION ID
+    application_id = selected[0]
+
+    # CHOOSE THE FIELD
+    fields = {
+        "1": ("company", selected[1]),
+        "2": ("position", selected[2]),
+        "3": ("date", selected[3]),
+        "4": ("status", selected[4])
+    }
+
+    print("\nWhat would you like to update?")
+    print("1. Company")
+    print("2. Position")
+    print("3. Date")
+    print("4. Status")
+    print("5. Cancel")
+
+    choice = input("\nChoose an option: ")
+
+    if choice == "5":
+        return
+
+    if choice not in fields:
+        print("Invalid selection.")
+        return
+
+    field, old_value = fields[choice]
+
+    # UPDATE SELECTED FIELD
+    print(f"\nCurrent {field}: {old_value}")
+    new_value = input(f"Enter new {field}: ").strip()
+
+    if not new_value:
+        print("New value cannot be empty.")
+        return
+
+    updated = update_application_db(
+        application_id, field, new_value
+    )
+
+    if updated:
+        print("\nApplication updated successfully!")
+    else:
+        print("\nApplication could not be found.")
+
 
 
 
