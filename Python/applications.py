@@ -211,13 +211,12 @@ def update_application():
 
 
 
-
 #SEARCH FOR SPEICIFIC APPILCATIONS
 def search_applications():
     print("=== Search for applications ===\n"
           "###############################")
     
-    company = input("Companys name: \n")
+    company = input("Companys name: ")
 
     results = search_for_applications(company)
 
