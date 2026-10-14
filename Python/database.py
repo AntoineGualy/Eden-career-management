@@ -117,6 +117,24 @@ def remove_application(com, pos):
             """, (com, pos))
 
             return cursor.rowcount
+        
+
+
+def statistics():
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            cursor = conn.execute("""
+               SELECT status
+               FROM applications
+        """)
+        
+        statistics = cursor.fetchall()
+    
+    return statistics
+
+
+
+
 
 
 # INITIALIZE DATABASE WHEN THIS MODULE IS RUN DIRECTLY
