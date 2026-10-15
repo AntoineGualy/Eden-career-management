@@ -56,13 +56,20 @@ def add_application():
     #                      "Position" : None,
     #                      "Date" : None,
     #                      "Status" : None}
-    
+
     print("=== Complete this form ===\n"
           "##########################")
     company_name = input("Company: ")
     position = input("Position: ")
     application_date = input("Date: ")
-    application_status = input("(interview,rejected,offer,withdraw) Status: ")
+
+
+    valid_statuses = ["Interview", "Rejected", "Offer", "Withdrew"]
+    application_status = input("(interview,rejected,offer,withdrew) Status: ").strip().title()
+    while application_status is not valid_statuses:
+        print("Invalid status please try agian.")
+        application_status = input("(interview,rejected,offer,withdrew) Status: ").strip().title()
+
 
 
     insert_application(company_name, position, application_date, application_status)
