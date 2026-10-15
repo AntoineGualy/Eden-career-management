@@ -62,7 +62,7 @@ def add_application():
     company_name = input("Company: ")
     position = input("Position: ")
     application_date = input("Date: ")
-    application_status = input("Status: ")
+    application_status = input("(interview,rejected,offer,withdraw) Status: ")
 
 
     insert_application(company_name, position, application_date, application_status)
