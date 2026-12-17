@@ -1,5 +1,4 @@
-from helper_functions import (enumerated_app, 
-                              comfirmation)
+from helper_functions import (confirmation)
 
 
 from database import (insert_application, 
@@ -14,7 +13,7 @@ from database import (insert_application,
 
 
 
-submitted_application_list = []
+
 
 # MAIN MENU FUNCTION
 def main_menu():
@@ -233,10 +232,10 @@ def search_applications():
 
     else:
         for app in results:
-            print(f"Company: {app[0]}\n"
-                  f"Position: {app[1]}\n"
-                  f"Date: {app[2]}\n"
-                  f"Status: {app[3]}\n")
+            print(f"Company: {app[1]}\n"
+                  f"Position: {app[2]}\n"
+                  f"Date: {app[3]}\n"
+                  f"Status: {app[4]}\n")
         print("#############################")
     
     input("Press enter >>")
@@ -255,7 +254,7 @@ def delete_application():
     position = input("Position: ")
 
 
-    if comfirmation():
+    if confirmation():
         remove_application(company, position)
         print("Application Deleted")
     else:
