@@ -233,10 +233,10 @@ def search_applications():
 
     else:
         for app in results:
-            print(f"Company: {app[0]}\n"
-                  f"Position: {app[1]}\n"
-                  f"Date: {app[2]}\n"
-                  f"Status: {app[3]}\n")
+            print(f"Company: {app[1]}\n"
+                  f"Position: {app[2]}\n"
+                  f"Date: {app[3]}\n"
+                  f"Status: {app[4]}\n")
         print("#############################")
     
     input("Press enter >>")
