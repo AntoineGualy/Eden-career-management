@@ -64,9 +64,9 @@ def add_application():
     application_date = input("Date: ")
 
 
-    valid_statuses = ["Interview", "Rejected", "Offer", "Withdrew"]
+    valid_statuses = ["Interview", "Rejected", "Offer", "Withdrew", "Applied"]
     application_status = input("(interview,rejected,offer,withdrew) Status: ").strip().title()
-    while application_status is not valid_statuses:
+    while application_status not in valid_statuses:
         print("Invalid status please try agian.")
         application_status = input("(interview,rejected,offer,withdrew) Status: ").strip().title()
 
