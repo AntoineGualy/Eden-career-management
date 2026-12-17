@@ -9,7 +9,7 @@ from applications import (
     )
 
 
-from statistics import (view_statistics)
+from analytics import (view_statistics)
 
 
 def main():
