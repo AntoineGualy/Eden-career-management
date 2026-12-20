@@ -85,12 +85,6 @@ def get_all_applications():
 
         applications = cursor.fetchall()
 
-    for app in applications:
-        print(f"Company: {app[1]}\n"
-              f"Position: {app[2]}\n"
-              f"Date: {app[3]}\n"
-              f"Status: {app[4]}\n")
-        print("#############################")
 
     return applications
 

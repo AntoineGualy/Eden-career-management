@@ -1,5 +1,4 @@
 from applications import (
-    submitted_application_list,
     main_menu,
     add_application, 
     view_applications, 
