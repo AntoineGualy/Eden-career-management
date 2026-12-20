@@ -92,7 +92,16 @@ def add_application():
 def view_applications():
     print("=== View all applications ===\n"
           "#############################\n")
-    get_all_applications()
+    apps = get_all_applications()
+
+    for app in apps:
+        print(f"Company: {app[1]}\n"
+              f"Position: {app[2]}\n"
+              f"Date: {app[3]}\n"
+              f"Status: {app[4]}\n")
+        print("#############################")
+    
+     
         
     input("\nPress Enter >>")
 
