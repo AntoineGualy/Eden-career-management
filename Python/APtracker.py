@@ -32,7 +32,7 @@ def main():
             delete_application()
 
         elif user_input == "6":
-            view_statistics(submitted_application_list)
+            view_statistics()
 
         elif user_input == "7":
             break
