@@ -6,7 +6,7 @@ from database import (
 
 
 # VIEW STATISTICS 
-def view_statistics(submitted_applications_list):
+def view_statistics():
     print("=== View application statistics ===\n"
           "#############################")
     
