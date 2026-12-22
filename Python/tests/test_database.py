@@ -4,6 +4,7 @@ import tempfile
 import os
 import sys
 from unittest.mock import patch
+from contextlib import closing
 
 
 # Allow the test to import database.py 
@@ -48,7 +49,7 @@ class TestDatabase(unittest.TestCase):
                 )
 
             # retrieve the saved application
-            with sqlite3.connect(test_db) as conn:
+            with closing(sqlite3.connect(test_db)) as conn:
                 result = conn.execute(
                     """ 
                     SELECT company, position, date, status
@@ -85,7 +86,7 @@ class TestDatabase(unittest.TestCase):
             self.assertTrue(os.path.exists(test_db))
 
             # Verify that the applications table exists
-            with sqlite3.connect(test_db) as conn:
+            with closing(sqlite3.connect(test_db)) as conn:
                 result = conn.execute("""
                     SELECT name 
                     FROM sqlite_master
@@ -95,12 +96,96 @@ class TestDatabase(unittest.TestCase):
             self.assertEqual(result, ("applications",))
         
     
-    
+    def test_initialize_database_twice(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            test_db = os.path.join(temp_dir, "test.db")
+
+            # Run the function we are testing
+            with patch.object(database, "DB_NAME", test_db):
+
+                # Step 1: Initialize database and add data
+                database.initialize_database()
+
+                new_id = database.insert_application(
+                    "Google",
+                    "Software Engineer Intern",
+                    "2026-12-22",
+                    "Interview"
+                )
+
+                # Step 2: Initialize database again and add more data
+                database.initialize_database()
+
+                newer_id = database.insert_application(
+                    "Netflix",
+                    "Software Engineer Intern",
+                    "2026-12-22",
+                    "Applied"
+                )
+            
+            with closing(sqlite3.connect(test_db)) as conn:
+                 result1 = conn.execute(
+                     """
+                     SELECT company, position, date, status
+                     FROM applications
+                     WHERE id = ?
+                     """,
+                     (new_id,)
+                 ).fetchone()
+
+                 result2 = conn.execute(
+                     """
+                     SELECT company, position, date, status
+                     FROM applications
+                     WHERE id = ?
+                     """,
+                     (newer_id,)
+                ).fetchone()
+
+                 self.assertIsNotNone(result1)
+                 self.assertEqual(
+                     result1,
+                     (
+                        "Google",
+                        "Software Engineer Intern",
+                        "2026-12-22",
+                        "Interview"
+
+                     )
+                    
+
+                 )
+
+                 self.assertIsNotNone(result2)
+                 self.assertEqual(
+                     result2,        
+                     (
+                        "Netflix",
+                        "Software Engineer Intern",
+                        "2026-12-22",
+                        "Applied"
+                     )
+                    
+
+                 )
+                    
+
+
+
+
+
+
+
+
+
+                 
+
+            
+
 
             
 
 
 
-        
 if __name__ == "__main__":
    unittest.main()
