@@ -7,7 +7,8 @@ from database import (insert_application,
                      remove_application,
                      get_companies,
                      get_applications_by_company,
-                     update_application_db
+                     update_application_db,
+                     remove_application_edgecase
                      )
 
 
@@ -262,12 +263,24 @@ def delete_application():
     company = input("Companys name: ")
     position = input("Position: ")
 
+    edgecase = remove_application_edgecase(company, position)
+    if len(edgecase) >= 2:
+        for case in edgecase:
+            print(f"ID: {case[0]}\n"
+                  f"Company: {case[1]}\n"
+                  f"Position: {case[2]}\n"
+                  f"Date: {case[3]}\n"
+                  f"Status: {case[4]}\n")
+            print("#############################\n")
+        id = input("Multiple applications found identify the exact unique ID: ")
+        
 
-    if confirmation():
-        remove_application(company, position)
-        print("Application Deleted")
-    else:
-        print("Deletion cancelled")
-    
-    input("\nPress enter >>")
+        if confirmation():
+            remove_application(id)
+            print("Application Deleted")
+        else:
+            print("Deletion cancelled")
+        
+        input("\nPress enter >>")
+        
     
