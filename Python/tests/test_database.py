@@ -168,6 +168,76 @@ class TestDatabase(unittest.TestCase):
                     
 
                  )
+
+    
+    def test_remove_application(self):
+        # In SQLite, deleting rows by a non-unique column instead of the primary key
+        # will remove all rows that match the condition
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            test_db = os.path.join(temp_dir, "test.db")
+
+            # Insert test data
+            with patch.object(database, "DB_NAME", test_db):
+                database.initialize_database()
+
+                new_id = database.insert_application(
+                    "Google",
+                    "Software Engineer Intern",
+                    "2026-12-22",
+                    "Interview"
+                )
+
+                newer_id = database.insert_application(
+                    "Google",
+                    "Software Engineer Intern",
+                    "2026-12-22",
+                    "Interview"
+                )
+
+                database.remove_application("Google", "Software Engineer Intern")
+            
+            with closing(sqlite3.connect(test_db)) as conn:
+                result1 = conn.execute(
+                    """
+                    SELECT company, position
+                    FROM applications
+                    WHERE
+                    """
+                )
+
+            
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#         # REMOVE APPLICATION BY COMPANY AND POSITION
+# def remove_application(com, pos):
+#     with closing(sqlite3.connect(DB_NAME)) as conn:
+#         with conn:
+#             cursor = conn.execute("""
+#                 DELETE FROM applications
+#                 WHERE company = ? AND position = ?
+#             """, (com, pos))
+
+#             return cursor.rowcount
+        
+
                     
 
 
