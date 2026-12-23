@@ -198,47 +198,21 @@ class TestDatabase(unittest.TestCase):
                 database.remove_application("Google", "Software Engineer Intern")
             
             with closing(sqlite3.connect(test_db)) as conn:
+
                 result1 = conn.execute(
-                    """
-                    SELECT company, position
-                    FROM applications
-                    WHERE
-                    """
-                )
+                    "SELECT * FROM applications WHERE id = ?",
+                    (new_id,)
+                ).fetchone()
 
-            
+                result2 = conn.execute(
+                    "SELECT * FROM applications WHERE id = ?",
+                    (newer_id,)
+                ).fetchone()
 
-            
+                self.assertIsNone(result1)
+                self.assertIsNotNone(result2)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#         # REMOVE APPLICATION BY COMPANY AND POSITION
-# def remove_application(com, pos):
-#     with closing(sqlite3.connect(DB_NAME)) as conn:
-#         with conn:
-#             cursor = conn.execute("""
-#                 DELETE FROM applications
-#                 WHERE company = ? AND position = ?
-#             """, (com, pos))
-
-#             return cursor.rowcount
-        
-
-                    
+             
 
 
 
@@ -254,7 +228,7 @@ class TestDatabase(unittest.TestCase):
 
 
             
-
+# python3 -m unittest discover -s tests -v
 
 
 if __name__ == "__main__":
