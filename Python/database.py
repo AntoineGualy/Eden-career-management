@@ -99,18 +99,30 @@ def search_for_applications(company):
         """, (company,))
 
         return cursor.fetchall()
+    
+
+def remove_application_edgecase(com, pos):
+    with closing(sqlite3.connect(DB_NAME)) as conn:
+        with conn:
+            cursor1 = conn.execute(
+                """SELECT id, company, position, date, status
+                   FROM applications
+                   WHERE company = ? AND position = ?
+                """, (com, pos)
+            )
+            return cursor1.fetchall()
 
 
 # REMOVE APPLICATION BY COMPANY AND POSITION
-def remove_application(com, pos):
+def remove_application(application_id):
     with closing(sqlite3.connect(DB_NAME)) as conn:
         with conn:
-            cursor = conn.execute("""
+            cursor2 = conn.execute("""
                 DELETE FROM applications
-                WHERE company = ? AND position = ?
-            """, (com, pos))
+                WHERE id = ?
+            """, (application_id,))
 
-            return cursor.rowcount
+            return cursor2.rowcount
         
 
 
