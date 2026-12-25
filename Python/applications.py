@@ -282,5 +282,18 @@ def delete_application():
             print("Deletion cancelled")
         
         input("\nPress enter >>")
-        
+
+    elif len(edgecase) == 1:
+        if confirmation():
+            remove_application(id)
+            print("Application Deleted")
+        else:
+            print("Deletion cancelled")
+        input("\nPress enter >>")
     
+    else:
+        print("No company found")
+        input("\nPress enter >>")
+    
+
+
