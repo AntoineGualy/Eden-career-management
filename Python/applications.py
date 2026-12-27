@@ -262,6 +262,7 @@ def delete_application():
 
     company = input("Companys name: ")
     position = input("Position: ")
+    print("#############################\n")
 
     edgecase = remove_application_edgecase(company, position)
     if len(edgecase) >= 2:
@@ -272,11 +273,20 @@ def delete_application():
                   f"Date: {case[3]}\n"
                   f"Status: {case[4]}\n")
             print("#############################\n")
-        id = input("Multiple applications found identify the exact unique ID: ")
-        
 
+        valid_ids = {case[0] for case in edgecase}
+            
+        application_id = input("Multiple applications found identify the exact unique ID: ").strip()
+
+        if not id.isdecimal() or int(application_id) not in valid_ids:
+            print("Wrong ID")
+            input("\nPress enter >>>")
+            return
+        id = int(application_id)
+
+    
         if confirmation():
-            remove_application(id)
+            remove_application(application_id)
             print("Application Deleted")
         else:
             print("Deletion cancelled")
@@ -285,7 +295,9 @@ def delete_application():
 
     elif len(edgecase) == 1:
         if confirmation():
-            remove_application(id)
+            apps = remove_application_edgecase(company, position)
+            for app  in apps:
+                remove_application(app[0])
             print("Application Deleted")
         else:
             print("Deletion cancelled")
