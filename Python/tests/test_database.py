@@ -170,7 +170,7 @@ class TestDatabase(unittest.TestCase):
                  )
 
     
-    def test_remove_application(self):
+    def test_remove_application_twice(self):
         # In SQLite, deleting rows by a non-unique column instead of the primary key
         # will remove all rows that match the condition
 
