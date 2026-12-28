@@ -7,7 +7,7 @@ import sys
 from unittest.mock import patch
 from contextlib import closing
 
-sys.patch.insert(
+sys.path.insert(
     0,
     os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "Python")
@@ -17,7 +17,7 @@ sys.patch.insert(
 import database
 import applications
 
-class Testapplications(unittest.Testcode):
+class Testapplications(unittest.TestCase):
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -32,6 +32,40 @@ class Testapplications(unittest.Testcode):
         database.initialize_database()
     
     def test_delete_multiple_matches(self):
+
+        # Test data
         id1 = database.insert_application(
             "Google", "SWE Intern", "2026-12-22", "Applied"
         )
+        
+        # Test data // id2 retrives the unique ID 
+        id2 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-23", "Applied"
+        )
+
+        # Simulate user interaction "" = Enter
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            str(id1),
+            "yes",
+            ""
+        ]):
+            applications.delete_application()
+
+        
+        # Verify database records
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result1 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id1,)
+            ).fetchone()
+
+            result2 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id2,)
+            ).fetchone()
+
+        
+        self.assertIsNone(result1)
+        self.assertIsNotNone(result2)

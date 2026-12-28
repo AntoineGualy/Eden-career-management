@@ -278,7 +278,7 @@ def delete_application():
             
         application_id = input("Multiple applications found identify the exact unique ID: ").strip()
 
-        if not id.isdecimal() or int(application_id) not in valid_ids:
+        if not application_id.isdecimal() or int(application_id) not in valid_ids:
             print("Wrong ID")
             input("\nPress enter >>>")
             return

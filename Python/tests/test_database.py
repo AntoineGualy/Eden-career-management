@@ -195,7 +195,7 @@ class TestDatabase(unittest.TestCase):
                     "Interview"
                 )
 
-                database.remove_application("Google", "Software Engineer Intern")
+                database.remove_application(new_id)
             
             with closing(sqlite3.connect(test_db)) as conn:
 
