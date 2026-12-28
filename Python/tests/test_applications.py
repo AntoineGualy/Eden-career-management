@@ -94,3 +94,31 @@ class Testapplications(unittest.TestCase):
             ).fetchone()
         
         self.assertIsNone(result)
+    
+    def test_non_existing_application(self):
+
+        # test data
+        id = database.insert_application(
+            "Ibotta", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            ""
+        ]):
+            # records every call to print
+            with patch("builtins.print") as mock_print:
+                applications.delete_application()
+        
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id,)
+            ).fetchone()
+
+        self.assertIsNotNone(result)
+
+        mock_print.assert_any_call("No company found")
+
+        
