@@ -69,3 +69,28 @@ class Testapplications(unittest.TestCase):
         
         self.assertIsNone(result1)
         self.assertIsNotNone(result2)
+    
+    def test_delete_single_match(self):
+
+        # Test Data
+        id = database.insert_application(
+            "Google", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        # Simulate user interaction
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            "yes",
+            ""
+        ]):
+            applications.delete_application()
+        
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id,)
+            ).fetchone()
+        
+        self.assertIsNone(result)
