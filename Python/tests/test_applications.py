@@ -152,13 +152,60 @@ class Testapplications(unittest.TestCase):
                 (id2,)
             ).fetchone()
 
-
-
-
-        
         self.assertIsNotNone(result1)
         self.assertIsNotNone(result2)
         mock_print.assert_any_call("Wrong ID")
+
+    
+    def test_id_belonging_to_unrelated_application(self):
+
+        id1 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        id2 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        falseid = database.insert_application(
+            "Youtube", "SWE", "2026-12-29", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            str(falseid),
+            ""
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.delete_application()
+
+        
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result1 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id1,)
+            ).fetchone()
+
+            result2 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id2,)
+            ).fetchone()
+
+            falseresult = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (falseid,)
+            ).fetchone()
+        
+
+        self.assertIsNotNone(result1)
+        self.assertIsNotNone(result2)
+        self.assertIsNotNone(falseresult)
+
+        mock_print.assert_any_call("Wrong ID")
+
+
+
 
 
 
