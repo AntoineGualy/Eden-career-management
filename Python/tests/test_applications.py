@@ -18,7 +18,7 @@ import database
 import applications
 
 class Testapplications(unittest.Testcode):
-    
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
@@ -30,3 +30,8 @@ class Testapplications(unittest.Testcode):
         self.addCleanup(patcher.stop)
 
         database.initialize_database()
+    
+    def test_delete_multiple_matches(self):
+        id1 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-22", "Applied"
+        )
