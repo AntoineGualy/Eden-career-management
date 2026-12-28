@@ -120,5 +120,46 @@ class Testapplications(unittest.TestCase):
         self.assertIsNotNone(result)
 
         mock_print.assert_any_call("No company found")
+    
+    def test_invalid_id(self):
+
+        id1 = database.insert_application(
+            "Ibotta", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        id2 = database.insert_application(
+            "Ibotta", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "Ibotta",
+            "SWE Intern",
+            "one",
+            ""
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.delete_application()
+        
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result1 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id1,)
+            ).fetchone()
+
+            result2 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id2,)
+            ).fetchone()
+
+
+
+
+        
+        self.assertIsNotNone(result1)
+        self.assertIsNotNone(result2)
+        mock_print.assert_any_call("Wrong ID")
+
+
 
         
