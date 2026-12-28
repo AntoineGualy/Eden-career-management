@@ -7,7 +7,7 @@ import sys
 from unittest.mock import patch
 from contextlib import closing
 
-sys.patch.insert(
+sys.path.insert(
     0,
     os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "Python")
@@ -17,7 +17,7 @@ sys.patch.insert(
 import database
 import applications
 
-class Testapplications(unittest.Testcode):
+class Testapplications(unittest.TestCase):
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -32,6 +32,93 @@ class Testapplications(unittest.Testcode):
         database.initialize_database()
     
     def test_delete_multiple_matches(self):
+
+        # Test data
         id1 = database.insert_application(
             "Google", "SWE Intern", "2026-12-22", "Applied"
         )
+        
+        # Test data // id2 retrives the unique ID 
+        id2 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-23", "Applied"
+        )
+
+        # Simulate user interaction "" = Enter
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            str(id1),
+            "yes",
+            ""
+        ]):
+            applications.delete_application()
+
+        
+        # Verify database records
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result1 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id1,)
+            ).fetchone()
+
+            result2 = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id2,)
+            ).fetchone()
+
+        
+        self.assertIsNone(result1)
+        self.assertIsNotNone(result2)
+    
+    def test_delete_single_match(self):
+
+        # Test Data
+        id = database.insert_application(
+            "Google", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        # Simulate user interaction
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            "yes",
+            ""
+        ]):
+            applications.delete_application()
+        
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id,)
+            ).fetchone()
+        
+        self.assertIsNone(result)
+    
+    def test_non_existing_application(self):
+
+        # test data
+        id = database.insert_application(
+            "Ibotta", "SWE Intern", "2026-12-28", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            ""
+        ]):
+            # records every call to print
+            with patch("builtins.print") as mock_print:
+                applications.delete_application()
+        
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id,)
+            ).fetchone()
+
+        self.assertIsNotNone(result)
+
+        mock_print.assert_any_call("No company found")
+
+        
