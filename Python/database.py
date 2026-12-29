@@ -47,10 +47,10 @@ def get_applications_by_company(company):
 
 # UPDATE AN APPLICATION USING ITS UNIQUE ID
 def update_application_db(application_id, field, new_value):
-    allowed_fields = {"company", "position", "date", "status"}
+    # allowed_fields = {"company", "position", "date", "status"}
 
-    if field not in allowed_fields:
-        raise ValueError("Invalid field")
+    # if field not in allowed_fields:
+    #     raise ValueError("Invalid field")
 
     with closing(sqlite3.connect(DB_NAME)) as conn:
         with conn:
