@@ -204,6 +204,35 @@ class Testapplications(unittest.TestCase):
 
         mock_print.assert_any_call("Wrong ID")
 
+    
+    def test_cancelling_deletion(self):
+
+        id = database.insert_application(
+            "Google", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "Google",
+            "SWE Intern",
+            "no",
+            ""
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.delete_application()
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                "SELECT * FROM applications WHERE id = ?",
+                (id,)
+            ).fetchone()
+        
+        self.assertIsNotNone(result)
+        mock_print.assert_any_call("Deletion cancelled")
+
+
+        
+
+
 
 
 
