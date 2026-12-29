@@ -68,13 +68,12 @@ def add_application():
     application_status = input("(interview,rejected,offer,withdrew) Status: ").strip().title()
     while application_status not in valid_statuses:
         print("Invalid status please try agian.")
-        application_status = input("(interview,rejected,offer,withdrew,) Status: ").strip().title()
+        application_status = input("(interview,rejected,offer,withdrew,applied) Status: ").strip().title()
 
 
 
     insert_application(company_name, position, application_date, application_status)
 
-    
 
 
     #submitted_applications.update(Company = company_name)
