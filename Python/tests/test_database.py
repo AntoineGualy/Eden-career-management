@@ -185,6 +185,55 @@ class TestDatabase(unittest.TestCase):
 
             self.assertIsNone(result1)
             self.assertIsNotNone(result2)
+        
+    
+    def test_get_companies(self):
+
+        id1 = database.insert_application(
+            "Google",
+            "Software Engineer Intern",
+            "2026-12-22",
+            "Interview"
+        )
+
+        # Only needs to return Google once
+        id2 = database.insert_application(
+            "Google",
+            "Software Engineer Intern",
+            "2026-12-22",
+            "Interview"
+        )
+
+        id3 = database.insert_application(
+            "Meta",
+            "Software Engineer Intern",
+            "2026-12-22",
+            "Interview"
+        )
+
+        id4 = database.insert_application(
+            "Ibotta",
+            "Software Engineer Intern",
+            "2026-12-22",
+            "Interview"
+        )
+
+        result = database.get_companies()
+
+        self.assertEqual(
+            result,
+            [
+                "Google",
+                "Ibotta",
+                "Meta"
+
+            ]
+        )
+
+
+
+    
+
 
     
 
