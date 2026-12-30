@@ -281,6 +281,45 @@ class Testapplications(unittest.TestCase):
             self.assertIsNotNone(result2)
             mock_print("Application updated successfully!")
 
+    def test_update_applications_one_app(self):
+
+        id = database.insert_application(
+            "Meta", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "1",
+            "4",
+            "offer",
+            ""
+            
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.update_application()
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                """
+                SELECT company, position, date, status
+                FROM applications
+                WHERE id = ?
+                """,
+                (id,)
+            ).fetchone()
+
+        self.assertEqual(
+            result,
+            (
+                "Meta",
+                "SWE Intern",
+                "2026-12-29",
+                "offer"
+            )
+        )
+        mock_print("Application updated successfully!")
+
+         
+
 
 
         
