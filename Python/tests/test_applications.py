@@ -229,7 +229,7 @@ class Testapplications(unittest.TestCase):
         self.assertIsNotNone(result)
         mock_print.assert_any_call("Deletion cancelled")
     
-    def test_upadte_application_one_app(self):
+    def test_upadte_application_two_app(self):
 
         id1 = database.insert_application(
             "Google", "SWE Intern", "2026-12-29", "Applied"
@@ -240,9 +240,11 @@ class Testapplications(unittest.TestCase):
         )
 
         with patch("builtins.input", side_effect=[
-            1,
-            4,
-            "rejected"
+            "1",
+            "1",
+            "4",
+            "rejected",
+            ""
         ]):
             with patch("builtins.print") as mock_print:
                 applications.update_application()
@@ -255,7 +257,71 @@ class Testapplications(unittest.TestCase):
                 WHERE id = ?
                 """,
                 (id1,)
+            ).fetchone()
+
+            result2 = conn.execute(
+                """
+                SELECT company, position, date, status
+                FROM applications
+                WHERE id = ?
+                """,
+                (id2,)
+            ).fetchone()
+
+            self.assertEqual(
+                result1,
+                (
+                    "Google",
+                    "SWE Intern",
+                    "2026-12-29",
+                    "rejected"
+                )
             )
+
+            self.assertIsNotNone(result2)
+            mock_print("Application updated successfully!")
+
+    def test_update_applications_one_app(self):
+
+        id = database.insert_application(
+            "Meta", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            "1",
+            "4",
+            "offer",
+            ""
+            
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.update_application()
+
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result = conn.execute(
+                """
+                SELECT company, position, date, status
+                FROM applications
+                WHERE id = ?
+                """,
+                (id,)
+            ).fetchone()
+
+        self.assertEqual(
+            result,
+            (
+                "Meta",
+                "SWE Intern",
+                "2026-12-29",
+                "offer"
+            )
+        )
+        mock_print("Application updated successfully!")
+
+    
+    
+
+         
 
 
 

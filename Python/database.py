@@ -28,7 +28,7 @@ def get_companies():
             FROM applications
             ORDER BY company
         """)
-
+        # return companys in alphbetic order 
         return [row[0] for row in cursor.fetchall()]
 
 
