@@ -125,22 +125,23 @@ def update_application():
     for i, company in enumerate(companies, start=1):
         print(f"{i}. {company}")
 
-    choice = input("\nSelect a company number (0 to cancel): ")
+    choice1 = input("\nSelect a company number (0 to cancel): ")
+    
 
-    if not choice.isdigit():
+    if not choice1.isdigit():
         print("Invalid input.")
         return
+    
+    choice1 = int(choice1)
 
-    choice = int(choice)
-
-    if choice == 0:
+    if choice1 == 0:
         return
 
-    if choice < 1 or choice > len(companies):
+    if choice1 < 1 or choice1 > len(companies):
         print("Invalid company selection.")
         input("\nPress enter >>>")
 
-    company = companies[choice - 1]
+    company = companies[choice1 - 1]
 
     # GET APPLICATIONS FOR THE COMPANY
     applications = get_applications_by_company(company)
@@ -160,22 +161,23 @@ def update_application():
         for i, app in enumerate(applications, start=1):
             print(f"{i}. {app[2]} - {app[4]}")
 
-        choice = input("\nSelect an application (0 to cancel): ")
+        choice2 = input("\nSelect an application (0 to cancel): ")
 
-        if not choice.isdigit():
+
+        if not choice2.isdigit():
             print("Invalid input.")
             return
 
-        choice = int(choice)
+        choice2 = int(choice2)
 
-        if choice == 0:
+        if choice2 == 0:
             return
 
-        if choice < 1 or choice > len(applications):
+        if choice2 < 1 or choice2 > len(applications):
             print("Invalid selection.")
             return
 
-        selected = applications[choice - 1]
+        selected = applications[choice2 - 1]
 
     # GET APPLICATION ID
     application_id = selected[0]
@@ -195,16 +197,16 @@ def update_application():
     print("4. Status")
     print("5. Cancel")
 
-    choice = input("\nChoose an option: ")
+    choice3 = input("\nChoose an option: ")
 
-    if choice == "5":
+    if choice3 == "5":
         return
 
-    if choice not in fields:
+    if choice3 not in fields:
         print("Invalid selection.")
         return
 
-    field, old_value = fields[choice]
+    field, old_value = fields[choice3]
 
     # UPDATE SELECTED FIELD
     print(f"\nCurrent {field}: {old_value}")
