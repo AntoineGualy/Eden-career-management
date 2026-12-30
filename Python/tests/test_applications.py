@@ -318,6 +318,9 @@ class Testapplications(unittest.TestCase):
         )
         mock_print("Application updated successfully!")
 
+    
+    
+
          
 
 
