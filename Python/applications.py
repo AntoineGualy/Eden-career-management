@@ -138,7 +138,7 @@ def update_application():
 
     if choice < 1 or choice > len(companies):
         print("Invalid company selection.")
-        return
+        input("\nPress enter >>>")
 
     company = companies[choice - 1]
 
@@ -152,7 +152,8 @@ def update_application():
     if len(applications) == 1:
         selected = applications[0]
         print(f"\nFound one application: {selected[2]}")
-
+    
+    # More then one application at company
     else:
         print(f"\nApplications at {company}:")
 
@@ -207,7 +208,7 @@ def update_application():
 
     # UPDATE SELECTED FIELD
     print(f"\nCurrent {field}: {old_value}")
-    new_value = input(f"Enter new {field}: ").strip()
+    new_value = input(f"(interview,rejected,offer,withdrew,applied) Enter new {field}: ").strip()
 
     if not new_value:
         print("New value cannot be empty.")
@@ -219,6 +220,7 @@ def update_application():
 
     if updated:
         print("\nApplication updated successfully!")
+        input("\nPress enter >>>")
     else:
         print("\nApplication could not be found.")
 

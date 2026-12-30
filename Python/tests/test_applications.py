@@ -228,6 +228,35 @@ class Testapplications(unittest.TestCase):
         
         self.assertIsNotNone(result)
         mock_print.assert_any_call("Deletion cancelled")
+    
+    def test_upadte_application_one_app(self):
+
+        id1 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        id2 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-29", "Applied"
+        )
+
+        with patch("builtins.input", side_effect=[
+            1,
+            4,
+            "rejected"
+        ]):
+            with patch("builtins.print") as mock_print:
+                applications.update_application()
+        
+        with closing(sqlite3.connect(self.test_db)) as conn:
+            result1 = conn.execute(
+                """
+                SELECT company, position, date, status
+                FROM applications
+                WHERE id = ?
+                """,
+                (id1,)
+            )
+
 
 
         
