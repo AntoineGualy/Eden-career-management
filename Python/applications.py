@@ -236,6 +236,8 @@ def search_applications():
           "###############################")
     
     company = input("Companys name: ")
+    print("\n#############################")
+    print("\n")
 
     results = search_for_applications(company)
 

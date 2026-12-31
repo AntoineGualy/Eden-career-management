@@ -230,28 +230,46 @@ class TestDatabase(unittest.TestCase):
             ]
         )
 
+    def test_search_for_applications(self):
+
+        id1 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-30", "Applied"
+        )
+
+        id2 = database.insert_application(
+            "Google", "SWE Intern", "2026-12-30", "Applied"
+        )
+
+
+        search = database.search_for_applications("Google")
+
+        self.assertEqual(
+            search,
+            [
+                (
+                    id1,
+                    "Google",
+                    "SWE Intern",
+                    "2026-12-30",
+                    "Applied",
+                )
+                ,
+                (
+                    id2,
+                    "Google",
+                    "SWE Intern",
+                    "2026-12-30",
+                    "Applied"
+                )
+            ]
+
+        )
+
+
+
 
 
     
-
-
-    
-
-        
-
-             
-
-
-
-
-
-
-
-
-
-                 
-
-            
 
 
             
